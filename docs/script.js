@@ -67,7 +67,22 @@ await init();
 init_panics();
 
 const params = new URLSearchParams(window.location.search);
-const sportName = params.get("sport") || "football";
+const month = new Date().getMonth();
+const defaultSport = ({
+  0: "men-bball",
+  1: "men-bball",
+  2: "football",
+  3: "football",
+  4: "football",
+  5: "football",
+  6: "football",
+  7: "football",
+  8: "football",
+  9: "football",
+  10: "football",
+  11: "men-bball",
+})[month];
+const sportName = params.get("sport") || defaultSport;
 const rankingName = params.get("ranking") || "espn";
 
 let select = document.getElementById("sport");
